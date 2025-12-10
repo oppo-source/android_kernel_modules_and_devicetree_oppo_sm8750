@@ -1,0 +1,67 @@
+&pm8550_flash0 {
+	qcom,ires-ua = <5000>;
+};
+
+&pm8550_flash1 {
+	qcom,ires-ua = <5000>;
+};
+
+&pm8550_flash2 {
+	qcom,ires-ua = <5000>;
+};
+
+&pm8550_flash3 {
+	qcom,ires-ua = <5000>;
+};
+
+&pm8550_torch0 {
+	qcom,ires-ua = <5000>;
+};
+
+&pm8550_torch1 {
+	qcom,ires-ua = <5000>;
+};
+
+&pm8550_torch2 {
+	qcom,ires-ua = <5000>;
+};
+
+&pm8550_torch3 {
+	qcom,ires-ua = <5000>;
+};
+
+&thermal_zones {
+    pmih010x-bcl-lvl1 {
+        cooling-maps {
+            lbat_gpu1 {
+                trip = <&b_bcl_lvl1>;
+                cooling-device = <&msm_gpu 8 8>;
+            };
+        };
+    };
+
+    pmih010x-bcl-lvl2 {
+        cooling-maps {
+            lbat_gpu2 {
+                trip = <&b_bcl_lvl2>;
+                cooling-device = <&msm_gpu 8 8>;
+            };
+        };
+    };
+};
+
+&soc {
+	//#ifdef OPLUS_FEATURE_THERMAL_HORAE
+	shell_front {
+		compatible = "oplus,shell-temp";
+	};
+
+	shell_frame {
+		compatible = "oplus,shell-temp";
+	};
+
+	shell_back {
+		compatible = "oplus,shell-temp";
+	};
+	//#endif /* OPLUS_FEATURE_THERMAL_HORAE */
+};

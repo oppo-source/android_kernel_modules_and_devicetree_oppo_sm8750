@@ -1,0 +1,655 @@
+&mdss_mdp {
+	dsi_panel_AC370_P_3_A0004_dsc_cmd: qcom,mdss_dsi_panel_AC370_P_3_A0004_dsc_cmd {
+		qcom,mdss-dsi-panel-name = "AC370 P 3 A0004 dsc cmd mode panel";
+		oplus,mdss-dsi-vendor-name = "A0004";
+		oplus,mdss-dsi-manufacture = "P_3";
+		qcom,mdss-dsi-panel-type = "dsi_cmd_mode";
+		qcom,mdss-dsi-virtual-channel-id = <0>;
+		qcom,mdss-dsi-stream = <0>;
+		qcom,mdss-dsi-bpp = <30>;
+		qcom,mdss-dsi-color-order = "rgb_swap_rgb";
+		qcom,mdss-dsi-underflow-color = <0xff>;
+		qcom,mdss-dsi-border-color = <0>;
+		qcom,dsi-ctrl-num = <0>;
+		qcom,dsi-phy-num = <0>;
+		qcom,mdss-dsi-traffic-mode = "burst_mode";
+		qcom,mdss-dsi-lane-map = "lane_map_0123";
+		qcom,mdss-dsi-bllp-eof-power-mode;
+		qcom,mdss-dsi-bllp-power-mode;
+		qcom,mdss-dsi-lane-0-state;
+		qcom,mdss-dsi-lane-1-state;
+		qcom,mdss-dsi-lane-2-state;
+		qcom,mdss-dsi-lane-3-state;
+		qcom,mdss-dsi-dma-trigger = "trigger_sw";
+		qcom,mdss-dsi-dma-schedule-line = <1>;
+		qcom,mdss-dsi-dma-schedule-window = <10>;
+		qcom,mdss-dsi-mdp-trigger = "none";
+		qcom,mdss-dsi-reset-sequence = <1 5>, <0 5>, <1 25>;
+		qcom,mdss-dsi-te-pin-select = <1>;
+		qcom,mdss-dsi-te-dcs-command = <1>;
+		qcom,mdss-pan-physical-width-dimension = <69>;
+		qcom,mdss-pan-physical-height-dimension = <152>;
+		qcom,mdss-dsi-init-delay-us = <1000>;
+		qcom,mdss-dsi-te-check-enable;
+		qcom,mdss-dsi-te-using-te-pin;
+		//qcom,mdss-dsi-lp11-init;
+		qcom,mdss-dsi-wr-mem-start = <0x2c>;
+		qcom,mdss-dsi-wr-mem-continue = <0x3c>;
+		qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
+		qcom,mdss-bl-high2bit;
+  		/* HDR Setting */
+		//qcom,mdss-dsi-panel-hdr-enabled;
+		qcom,mdss-dsi-panel-hdr-color-primaries = <15635 16450 34000 16000 13250 34500 7500 3000>;
+		//update for [MPC15]android.mediapc.cts.PerformanceClassTest#testDisplayHdr pass
+		//qcom,mdss-dsi-panel-peak-brightness = <5400000>;
+		qcom,mdss-dsi-panel-peak-brightness = <20000000>;
+		qcom,mdss-dsi-panel-average-brightness = <2000000>;
+		qcom,mdss-dsi-panel-blackness-level = <4000>;
+		//qcom,dynamic-mode-switch-enabled;
+		qcom,dynamic-mode-switch-type = "dynamic-resolution-switch-immediate";
+		qcom,mdss-dsi-display-timings {
+			timing@sdc_fhd_120 {
+				#include "dsi-panel-AC370-P-3-A0004-loading-effect.dtsi"
+				qcom,mdss-mdp-transfer-time-us = <6680>;
+				qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
+				qcom,mdss-dsi-timing-default;
+				qcom,mdss-dsi-panel-framerate = <120>;
+				qcom,mdss-dsi-panel-clockrate = <1107000000>;
+				qcom,mdss-dsi-panel-width = <1256>;
+				qcom,mdss-dsi-panel-height = <2760>;
+
+				qcom,mdss-dsi-h-front-porch = <34>;
+				qcom,mdss-dsi-h-back-porch = <16>;
+				qcom,mdss-dsi-h-pulse-width = <16>;
+				qcom,mdss-dsi-v-back-porch = <64>;
+				qcom,mdss-dsi-v-front-porch = <220>;
+				qcom,mdss-dsi-v-pulse-width = <32>;
+				qcom,mdss-dsi-h-sync-pulse = <0>;
+
+				oplus,ofp-backlight-on-period = <1>;
+
+				qcom,mdss-dsi-timing-switch-command = [
+					39 00 00 40 00 00 04 FF 08 38 2D
+					15 00 00 40 00 00 02 81 00
+					39 00 00 00 00 00 04 FF 08 38 00
+				];
+				qcom,mdss-dsi-on-command = [
+					/* spr code */
+					39 00 00 40 00 00 04 FF 08 38 14
+					39 00 00 40 00 00 09 A4 00 04 00 00 04 00 40 1A
+					/* ESD CHECK */
+					39 00 00 40 00 00 04 FF 08 38 08
+					15 00 00 40 00 00 02 C8 62
+					39 00 00 40 00 00 04 FF 08 38 06
+					15 00 00 40 00 00 02 A0 00
+					/* 1 Bit ESD Check-Burn Code */
+					15 00 00 40 00 00 02 C6 01
+					39 00 00 40 00 00 04 FF 08 38 08
+					15 00 00 40 00 00 02 D2 05
+					/* DISABLE Gamma Page */
+					39 00 00 40 00 00 09 ED FF FF FF F7 FF FF BF FF
+					39 00 00 40 00 00 09 EE FE EF C1 E0 00 C0 01 00
+					/* Normal mode fps:120hz */
+					39 00 00 40 00 00 04 FF 08 38 2D
+					15 00 00 40 00 00 02 81 00
+					/* phbm use & rcn on */
+					39 00 00 40 00 00 04 FF 08 38 17
+					15 00 00 40 00 00 02 A0 CC
+					39 00 00 40 00 00 04 FF 08 38 4E
+					15 00 00 40 00 00 02 B1 04
+					/* dsc 3.75, 10bit, 1.1V */
+					39 00 00 40 00 00 04 FF 08 38 07
+					15 00 00 40 00 00 02 8A 01
+					39 00 00 40 00 00 03 8B 11 E0
+					39 00 00 40 00 00 64 81 00 00 00 00 00 11 00 00 AB 30 80 0A C8 04
+					   E8 00 14 02 74 02 74 02 00 02 3B 00 20 01 CC 00 08 00 0C 05 0E
+					   04 64 18 00 11 00 07 10 20 00 06 0F 0F 33 0E 1C 2A 38 46 54 62
+					   69 70 77 79 7B 7D 7E 01 02 22 00 2A 40 2A BE 3A FC 3A FA 3A F8
+					   3B 38 3B 78 3B B6 4B F6 4C 34 4C 74 5C 74 8C F4 00 00 00 00 00 00
+					/* source keop last data */
+					39 00 00 40 00 00 04 FF 08 38 12
+					39 00 00 40 00 00 03 93 22 27
+					/* TE & BC ON */
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 53 20
+
+					/* alpha setting */
+					39 00 00 40 00 00 04 FF 08 38 24
+					15 00 00 40 00 00 02 80 05
+					15 00 00 40 00 00 02 81 1C
+					39 00 00 40 00 00 04 FF 08 38 1E
+					39 00 00 40 00 00 27 C5 44 00 00 22 E9 20 11 82 83 10 09 A1 00 80 63 04 50 00 04 00 44 00 00 44 00 00 44 00 00 44 00 00 44 00 00 44 00 00
+					39 00 00 40 00 00 04 FF 08 38 00
+
+					/* fingerprint cursor */
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 96 09
+					15 00 00 40 00 00 02 97 CC
+					15 00 00 40 00 00 02 98 02
+					15 00 00 00 00 00 02 99 74
+
+					/* DGG Comp */
+					39 00 00 40 00 00 04 FF 08 38 49
+					39 00 00 40 00 00 11 A0 00 F8 F8 F8 F8 01 01 01 F8 00 00 00 00 00 00 00
+					39 00 00 40 00 00 11 A5 00 10 10 0C 0C 0F 06 08 14 00 08 08 08 08 08 08
+					39 00 00 40 00 00 11 A7 05 05 05 05 00 04 0A 0A 04 04 04 04 04 00 04 0A
+					39 00 00 40 00 00 11 A8 0A 06 04 05 04 04 00 04 0A 0A 04 04 05 04 04 00
+					39 00 00 40 00 00 11 AA 00 01 01 01 01 FD FD 0A 01 00 03 07 05 05 05 05
+					39 00 00 40 00 00 11 AC 05 04 05 05 00 04 01 01 04 05 04 05 05 00 04 06
+					15 00 00 40 00 00 02 E0 01
+					39 00 00 00 00 00 04 FF 08 38 00
+
+					15 00 00 00 78 00 02 11 00
+					15 00 00 00 14 00 02 29 00
+				];
+				qcom,mdss-dsi-off-command=[
+					05 00 00 00 14 00 01 28
+					05 00 00 00 78 00 01 10
+				];
+				qcom,dsi-panel-date-switch-command = [
+					/*read panel info switch page 1D*/
+					39 00 00 00 00 00 04 FF 08 38 1D
+				];
+				qcom,mdss-dsi-default-switch-page-command = [
+					39 00 00 00 00 00 04 FF 08 38 00
+				];
+				qcom,mdss-dsi-lp1-command = [
+					/*	AOD Switch */
+					39 00 00 40 00 00 04 FF 08 38 00
+					39 00 00 40 00 00 05 51 00 00 0F FE
+					/* AOD Mode ON */
+					05 00 00 00 00 00 01 39
+				];
+				qcom,mdss-dsi-nolp-command = [
+					/* AOD Mode OFF */
+					39 00 00 40 00 00 04 FF 08 38 00
+					05 00 00 40 00 00 01 38
+					39 00 00 00 00 00 05 51 00 00 00 00
+				];
+				qcom,mdss-dsi-aod-high-mode-command = [
+					/* AOD High Mode, 50nit */
+					39 00 00 40 00 00 04 FF 08 38 00
+					39 00 00 00 00 00 05 51 00 00 0F FE
+				];
+				qcom,mdss-dsi-aod-low-mode-command = [
+					/* AOD Low Mode 10nit */
+					39 00 00 40 00 00 04 FF 08 38 00
+					39 00 00 00 00 00 05 51 00 00 0D BB
+				];
+				qcom,mdss-dsi-lhbm-pressed-icon-on-command = [
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 95 13
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 96 09
+					15 00 00 40 00 00 02 97 CC
+					15 00 00 40 00 00 02 98 02
+					15 00 00 00 00 00 02 99 74
+				];
+				qcom,mdss-dsi-lhbm-pressed-icon-off-command = [
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 00 00 00 02 95 10
+				];
+				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-off-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-timing-switch-command-state = "dsi_lp_mode";
+				qcom,dsi-panel-date-switch-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-default-switch-page-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-lp1-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-nolp-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-aod-high-mode-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-aod-low-mode-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-lhbm-pressed-icon-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-lhbm-pressed-icon-off-command-state = "dsi_lp_mode";
+
+				qcom,lm-split = <628 628>;
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-version = <0x11>;
+				qcom,mdss-dsc-slice-height = <20>;
+				qcom,mdss-dsc-slice-width = <628>;
+				qcom,mdss-dsc-slice-per-pkt = <2>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+			timing@sdc_fhd_90 {
+				#include "dsi-panel-AC370-P-3-A0004-loading-effect.dtsi"
+				qcom,mdss-mdp-transfer-time-us = <6680>;
+				qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
+				qcom,mdss-dsi-timing-default;
+				qcom,mdss-dsi-panel-framerate = <90>;
+				qcom,mdss-dsi-panel-clockrate = <828000000>;
+				qcom,mdss-dsi-panel-width = <1256>;
+				qcom,mdss-dsi-panel-height = <2760>;
+
+				qcom,mdss-dsi-h-front-porch = <34>;
+				qcom,mdss-dsi-h-back-porch = <16>;
+				qcom,mdss-dsi-h-pulse-width = <16>;
+				qcom,mdss-dsi-v-back-porch = <64>;
+				qcom,mdss-dsi-v-front-porch = <220>;
+				qcom,mdss-dsi-v-pulse-width = <32>;
+				qcom,mdss-dsi-h-sync-pulse = <0>;
+
+				oplus,ofp-backlight-on-period = <1>;
+
+				qcom,mdss-dsi-timing-switch-command = [
+					39 00 00 40 00 00 04 FF 08 38 2D
+					15 00 00 40 00 00 02 81 01
+					39 00 00 00 08 00 04 FF 08 38 00
+				];
+				qcom,mdss-dsi-on-command = [
+					/* spr code */
+					39 00 00 40 00 00 04 FF 08 38 14
+					39 00 00 40 00 00 09 A4 00 04 00 00 04 00 40 1A
+					/* ESD CHECK */
+					39 00 00 40 00 00 04 FF 08 38 08
+					15 00 00 40 00 00 02 C8 62
+					39 00 00 40 00 00 04 FF 08 38 06
+					15 00 00 40 00 00 02 A0 00
+					/* 1 Bit ESD Check-Burn Code */
+					15 00 00 40 00 00 02 C6 01
+					39 00 00 40 00 00 04 FF 08 38 08
+					15 00 00 40 00 00 02 D2 05
+					/* DISABLE Gamma Page */
+					39 00 00 40 00 00 09 ED FF FF FF F7 FF FF BF FF
+					39 00 00 40 00 00 09 EE FE EF C1 E0 00 C0 01 00
+					/* Normal mode fps:90hz */
+					39 00 00 40 00 00 04 FF 08 38 2D
+					15 00 00 40 00 00 02 81 01
+					/* phbm use & rcn on */
+					39 00 00 40 00 00 04 FF 08 38 17
+					15 00 00 40 00 00 02 A0 CC
+					39 00 00 40 00 00 04 FF 08 38 4E
+					15 00 00 40 00 00 02 B1 04
+					/* dsc 3.75, 10bit, 1.1V */
+					39 00 00 40 00 00 04 FF 08 38 07
+					15 00 00 40 00 00 02 8A 01
+					39 00 00 40 00 00 03 8B 11 E0
+					39 00 00 40 00 00 64 81 00 00 00 00 00 11 00 00 AB 30 80 0A C8 04
+					   E8 00 14 02 74 02 74 02 00 02 3B 00 20 01 CC 00 08 00 0C 05 0E
+					   04 64 18 00 11 00 07 10 20 00 06 0F 0F 33 0E 1C 2A 38 46 54 62
+					   69 70 77 79 7B 7D 7E 01 02 22 00 2A 40 2A BE 3A FC 3A FA 3A F8
+					   3B 38 3B 78 3B B6 4B F6 4C 34 4C 74 5C 74 8C F4 00 00 00 00 00 00
+					/* source keop last data */
+					39 00 00 40 00 00 04 FF 08 38 12
+					39 00 00 40 00 00 03 93 22 27
+					/* TE & BC ON */
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 53 20
+
+					/* alpha setting */
+					39 00 00 40 00 00 04 FF 08 38 24
+					15 00 00 40 00 00 02 80 05
+					15 00 00 40 00 00 02 81 1C
+					39 00 00 40 00 00 04 FF 08 38 1E
+					39 00 00 40 00 00 27 C5 44 00 00 22 E9 20 11 82 83 10 09 A1 00 80 63 04 50 00 04 00 44 00 00 44 00 00 44 00 00 44 00 00 44 00 00 44 00 00
+					39 00 00 40 00 00 04 FF 08 38 00
+
+					/* fingerprint cursor */
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 96 09
+					15 00 00 40 00 00 02 97 CC
+					15 00 00 40 00 00 02 98 02
+					15 00 00 00 00 00 02 99 74
+
+					/* DGG Comp */
+					39 00 00 40 00 00 04 FF 08 38 49
+					39 00 00 40 00 00 11 A0 00 F8 F8 F8 F8 01 01 01 F8 00 00 00 00 00 00 00
+					39 00 00 40 00 00 11 A5 00 10 10 0C 0C 0F 06 08 14 00 08 08 08 08 08 08
+					39 00 00 40 00 00 11 A7 05 05 05 05 00 04 0A 0A 04 04 04 04 04 00 04 0A
+					39 00 00 40 00 00 11 A8 0A 06 04 05 04 04 00 04 0A 0A 04 04 05 04 04 00
+					39 00 00 40 00 00 11 AA 00 01 01 01 01 FD FD 0A 01 00 03 07 05 05 05 05
+					39 00 00 40 00 00 11 AC 05 04 05 05 00 04 01 01 04 05 04 05 05 00 04 06
+					15 00 00 40 00 00 02 E0 01
+					39 00 00 00 00 00 04 FF 08 38 00
+
+					15 00 00 00 78 00 02 11 00
+					15 00 00 00 14 00 02 29 00
+				];
+				qcom,mdss-dsi-off-command=[
+					05 00 00 00 14 00 01 28
+					05 00 00 00 78 00 01 10
+				];
+				qcom,dsi-panel-date-switch-command = [
+					/*read panel info switch page 1D*/
+					39 00 00 00 00 00 04 FF 08 38 1D
+				];
+				qcom,mdss-dsi-default-switch-page-command = [
+					39 00 00 00 00 00 04 FF 08 38 00
+				];
+				qcom,mdss-dsi-lp1-command = [
+					/*	AOD Switch */
+					39 00 00 40 00 00 04 FF 08 38 00
+					39 00 00 40 00 00 05 51 00 00 0F FE
+					/* AOD Mode ON */
+					05 00 00 00 00 00 01 39
+				];
+				qcom,mdss-dsi-nolp-command = [
+					/* AOD Mode OFF */
+					39 00 00 40 00 00 04 FF 08 38 00
+					05 00 00 40 00 00 01 38
+					39 00 00 00 00 00 05 51 00 00 00 00
+				];
+				qcom,mdss-dsi-aod-high-mode-command = [
+					/* AOD High Mode, 50nit */
+					39 00 00 40 00 00 04 FF 08 38 00
+					39 00 00 00 00 00 05 51 00 00 0F FE
+				];
+				qcom,mdss-dsi-aod-low-mode-command = [
+					/* AOD Low Mode 10nit */
+					39 00 00 40 00 00 04 FF 08 38 00
+					39 00 00 00 00 00 05 51 00 00 0D BB
+				];
+				qcom,mdss-dsi-lhbm-pressed-icon-on-command = [
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 95 13
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 96 09
+					15 00 00 40 00 00 02 97 CC
+					15 00 00 40 00 00 02 98 02
+					15 00 00 00 00 00 02 99 74
+				];
+				qcom,mdss-dsi-lhbm-pressed-icon-off-command = [
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 00 00 00 02 95 10
+				];
+
+				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-off-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-timing-switch-command-state = "dsi_lp_mode";
+				qcom,dsi-panel-date-switch-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-default-switch-page-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-lp1-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-nolp-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-aod-high-mode-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-aod-low-mode-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-lhbm-pressed-icon-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-lhbm-pressed-icon-off-command-state = "dsi_lp_mode";
+
+
+				qcom,lm-split = <628 628>;
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-version = <0x11>;
+				qcom,mdss-dsc-slice-height = <20>;
+				qcom,mdss-dsc-slice-width = <628>;
+				qcom,mdss-dsc-slice-per-pkt = <2>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+			timing@sdc_fhd_60 {
+				#include "dsi-panel-AC370-P-3-A0004-loading-effect.dtsi"
+				qcom,mdss-mdp-transfer-time-us = <6680>;
+				qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
+				qcom,mdss-dsi-timing-default;
+				qcom,mdss-dsi-panel-framerate = <60>;
+				qcom,mdss-dsi-panel-clockrate = <828000000>;
+				qcom,mdss-dsi-panel-width = <1256>;
+				qcom,mdss-dsi-panel-height = <2760>;
+
+				qcom,mdss-dsi-h-front-porch = <34>;
+				qcom,mdss-dsi-h-back-porch = <16>;
+				qcom,mdss-dsi-h-pulse-width = <16>;
+				qcom,mdss-dsi-v-back-porch = <64>;
+				qcom,mdss-dsi-v-front-porch = <220>;
+				qcom,mdss-dsi-v-pulse-width = <32>;
+				qcom,mdss-dsi-h-sync-pulse = <0>;
+
+				oplus,ofp-backlight-on-period = <1>;
+
+				qcom,mdss-dsi-timing-switch-command = [
+					39 00 00 40 00 00 04 FF 08 38 2D
+					15 00 00 40 00 00 02 81 02
+					39 00 00 00 08 00 04 FF 08 38 00
+				];
+				qcom,mdss-dsi-on-command = [
+					/* spr code */
+					39 00 00 40 00 00 04 FF 08 38 14
+					39 00 00 40 00 00 09 A4 00 04 00 00 04 00 40 1A
+					/* ESD CHECK */
+					39 00 00 40 00 00 04 FF 08 38 08
+					15 00 00 40 00 00 02 C8 62
+					39 00 00 40 00 00 04 FF 08 38 06
+					15 00 00 40 00 00 02 A0 00
+					/* 1 Bit ESD Check-Burn Code */
+					15 00 00 40 00 00 02 C6 01
+					39 00 00 40 00 00 04 FF 08 38 08
+					15 00 00 40 00 00 02 D2 05
+					/* DISABLE Gamma Page */
+					39 00 00 40 00 00 09 ED FF FF FF F7 FF FF BF FF
+					39 00 00 40 00 00 09 EE FE EF C1 E0 00 C0 01 00
+					/* Normal mode fps:60hz */
+					39 00 00 40 00 00 04 FF 08 38 2D
+					15 00 00 40 00 00 02 81 02
+					/* phbm use & rcn on */
+					39 00 00 40 00 00 04 FF 08 38 17
+					15 00 00 40 00 00 02 A0 CC
+					39 00 00 40 00 00 04 FF 08 38 4E
+					15 00 00 40 00 00 02 B1 04
+					/* dsc 3.75, 10bit, 1.1V */
+					39 00 00 40 00 00 04 FF 08 38 07
+					15 00 00 40 00 00 02 8A 01
+					39 00 00 40 00 00 03 8B 11 E0
+					39 00 00 40 00 00 64 81 00 00 00 00 00 11 00 00 AB 30 80 0A C8 04
+					   E8 00 14 02 74 02 74 02 00 02 3B 00 20 01 CC 00 08 00 0C 05 0E
+					   04 64 18 00 11 00 07 10 20 00 06 0F 0F 33 0E 1C 2A 38 46 54 62
+					   69 70 77 79 7B 7D 7E 01 02 22 00 2A 40 2A BE 3A FC 3A FA 3A F8
+					   3B 38 3B 78 3B B6 4B F6 4C 34 4C 74 5C 74 8C F4 00 00 00 00 00 00
+					/* source keop last data */
+					39 00 00 40 00 00 04 FF 08 38 12
+					39 00 00 40 00 00 03 93 22 27
+					/* TE & BC ON */
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 53 20
+
+					/* alpha setting */
+					39 00 00 40 00 00 04 FF 08 38 24
+					15 00 00 40 00 00 02 80 05
+					15 00 00 40 00 00 02 81 1C
+					39 00 00 40 00 00 04 FF 08 38 1E
+					39 00 00 40 00 00 27 C5 44 00 00 22 E9 20 11 82 83 10 09 A1 00 80 63 04 50 00 04 00 44 00 00 44 00 00 44 00 00 44 00 00 44 00 00 44 00 00
+					39 00 00 40 00 00 04 FF 08 38 00
+
+					/* fingerprint cursor */
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 96 09
+					15 00 00 40 00 00 02 97 CC
+					15 00 00 40 00 00 02 98 02
+					15 00 00 00 00 00 02 99 74
+
+					/* DGG Comp */
+					39 00 00 40 00 00 04 FF 08 38 49
+					39 00 00 40 00 00 11 A0 00 F8 F8 F8 F8 01 01 01 F8 00 00 00 00 00 00 00
+					39 00 00 40 00 00 11 A5 00 10 10 0C 0C 0F 06 08 14 00 08 08 08 08 08 08
+					39 00 00 40 00 00 11 A7 05 05 05 05 00 04 0A 0A 04 04 04 04 04 00 04 0A
+					39 00 00 40 00 00 11 A8 0A 06 04 05 04 04 00 04 0A 0A 04 04 05 04 04 00
+					39 00 00 40 00 00 11 AA 00 01 01 01 01 FD FD 0A 01 00 03 07 05 05 05 05
+					39 00 00 40 00 00 11 AC 05 04 05 05 00 04 01 01 04 05 04 05 05 00 04 06
+					15 00 00 40 00 00 02 E0 01
+					39 00 00 00 00 00 04 FF 08 38 00
+
+					15 00 00 00 78 00 02 11 00
+					15 00 00 00 14 00 02 29 00
+				];
+				qcom,mdss-dsi-off-command=[
+					05 00 00 00 14 00 01 28
+					05 00 00 00 78 00 01 10
+				];
+				qcom,dsi-panel-date-switch-command = [
+					/*read panel info switch page 1D*/
+					39 00 00 00 00 00 04 FF 08 38 1D
+				];
+				qcom,mdss-dsi-default-switch-page-command = [
+					39 00 00 00 00 00 04 FF 08 38 00
+				];
+				qcom,mdss-dsi-lp1-command = [
+					/*	AOD Switch */
+					39 00 00 40 00 00 04 FF 08 38 00
+					39 00 00 40 00 00 05 51 00 00 0F FE
+					/* AOD Mode ON */
+					05 00 00 00 00 00 01 39
+				];
+				qcom,mdss-dsi-nolp-command = [
+					/* AOD Mode OFF */
+					39 00 00 40 00 00 04 FF 08 38 00
+					05 00 00 40 00 00 01 38
+					39 00 00 00 00 00 05 51 00 00 00 00
+				];
+				qcom,mdss-dsi-aod-high-mode-command = [
+					/* AOD High Mode, 50nit */
+					39 00 00 40 00 00 04 FF 08 38 00
+					39 00 00 00 00 00 05 51 00 00 0F FE
+				];
+				qcom,mdss-dsi-aod-low-mode-command = [
+					/* AOD Low Mode 10nit */
+					39 00 00 40 00 00 04 FF 08 38 00
+					39 00 00 00 00 00 05 51 00 00 0D BB
+				];
+				qcom,mdss-dsi-lhbm-pressed-icon-on-command = [
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 95 13
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 40 00 00 02 96 09
+					15 00 00 40 00 00 02 97 CC
+					15 00 00 40 00 00 02 98 02
+					15 00 00 00 00 00 02 99 74
+				];
+				qcom,mdss-dsi-lhbm-pressed-icon-off-command = [
+					39 00 00 40 00 00 04 FF 08 38 00
+					15 00 00 00 00 00 02 95 10
+				];
+
+				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-off-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-timing-switch-command-state = "dsi_lp_mode";
+				qcom,dsi-panel-date-switch-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-default-switch-page-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-lp1-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-nolp-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-aod-high-mode-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-aod-low-mode-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-lhbm-pressed-icon-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-lhbm-pressed-icon-off-command-state = "dsi_lp_mode";
+
+
+				qcom,lm-split = <628 628>;
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-version = <0x11>;
+				qcom,mdss-dsc-slice-height = <20>;
+				qcom,mdss-dsc-slice-width = <628>;
+				qcom,mdss-dsc-slice-per-pkt = <2>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+		};
+	};
+};
+
+&soc {
+	dsi_panel_AC370_P_3_A0004_dsc_cmd {
+		qcom,dsi-display-active;
+	};
+};
+
+&dsi_panel_AC370_P_3_A0004_dsc_cmd {
+	qcom,panel-supply-entries = <&oplus_dsi_panel_custom_pwr_supply>;
+	qcom,platform-te-gpio = <&tlmm 17 0>;
+	qcom,platform-reset-gpio = <&tlmm 12 0>;
+
+	oplus,panel-reset-position = <0x02>;
+	oplus,panel-power-on-sequence = "1", "vddio", "3", "vdd", "3","vci", "10";
+	oplus,panel-power-off-sequence = "1", "vci", "3", "vdd", "3", "vddio", "10";
+
+	//enable mipi strength
+	oplus,enhance_mipi_strength;
+
+	/* BRIGHTNESS CONFIG */
+	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
+	qcom,bl-update-flag = "delay_until_first_frame";
+	qcom,mdss-dsi-bl-inverted-dbv;
+	qcom,mdss-dsi-bl-min-level = <1>;
+	qcom,mdss-dsi-bl-max-level = <4094>;
+	qcom,mdss-brightness-max-level = <4094>;
+	oplus,dsi-bl-normal-max-level = <3515>;
+	oplus,dsi-brightness-normal-max-level = <3515>;
+	oplus,dsi-dc-backlight-threshold = <1960>;
+	oplus,dsi-brightness-default-level = <1638>;
+
+	/* ESD CONFIG */
+	qcom,esd-check-enabled;
+	oplus,esd-check-flag-enabled;
+	qcom,mdss-dsi-panel-status-check-mode = "reg_read";
+	qcom,mdss-dsi-panel-status-command = [
+		06 00 00 00 00 00 01 0A
+	];
+	qcom,mdss-dsi-panel-status-command-state = "dsi_lp_mode";
+	qcom,mdss-dsi-panel-status-value = <
+		0x9C
+	>;
+	qcom,mdss-dsi-panel-status-read-length = <1>;
+	oplus,mdss-dsi-panel-status-match-modes = <0x00000000>;
+
+	/* FACTORY CONFIG */
+	oplus,color_vivid_status;
+	oplus,color_srgb_status;
+	//oplus,color_softiris_status;
+	oplus,color_dual_brightness_status;
+	//oplus,color_2nit_status;
+	oplus,color_oplus_calibrate_status;
+	//oplus,color_samsung_status;
+	oplus,color_loading_status;
+	//oplus,color_nature_profession_status;
+	oplus,mdss-dsi-panel-type = <0>;
+
+	/* OPLUS FEATURES CONFIG */
+	oplus,dsi-serial-number-enabled;
+	oplus,dsi-serial-number-switch-page;
+	oplus,dsi-serial-number-index= <0>;
+	oplus,dsi-serial-number-reg= <0x81>;
+	oplus,dsi-serial-number-read-count= <7>;
+	//oplus,dsi-serial-number-base-year = <2020>;
+	qcom,ulps-enabled;
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+
+	oplus,vreg_ctrl_flag;
+
+	/* ofp config */
+	oplus,ofp-fp-type = <0x410>;
+	oplus,ofp-longrui-aod-config = <0x06>;
+	oplus,ofp-need-to-wait-data-before-aod-on;
+	oplus,ofp-configuration-enable-for-ili7838E;
+
+	// qcom,dsi-dyn-clk-enable;
+	qcom,mdss-dsi-display-timings {
+		timing@sdc_fhd_120 { /* FHD+ 120hz 1107Mbps */
+			qcom,mdss-dsi-panel-phy-timings = [00 24 0A 0A 1A 18 0A 0A 09 02 04 00 1E 0F];
+			qcom,display-topology = <1 1 1>,<2 2 1>;
+			qcom,default-topology-index = <1>;
+		};
+		timing@sdc_fhd_90 { /* FHD+ 90hz 828Mbps */
+			qcom,mdss-dsi-panel-phy-timings = [00 1D 07 07 17 22 07 07 08 02 04 00 19 0C];
+			qcom,display-topology = <1 1 1>,<2 2 1>;
+			qcom,default-topology-index = <1>;
+		};
+		timing@sdc_fhd_60 { /* FHD+ 60hz 828Mbps */
+			qcom,mdss-dsi-panel-phy-timings = [00 1D 07 07 17 22 07 07 08 02 04 00 19 0C];
+			qcom,display-topology = <1 1 1>,<2 2 1>;
+			qcom,default-topology-index = <1>;
+		};
+	};
+};
+
+&dsi_panel_AC370_P_3_A0004_dsc_cmd {
+	qcom,panel_voltage_vddi_name = "vddio";
+	qcom,panel_voltage_vddi = <0 1800000 1850000 1950000>;
+	qcom,panel_voltage_vddr_name = "vdd";
+	qcom,panel_voltage_vddr = <1 1200000 1200000 1200000>;
+	qcom,panel_voltage_vci_name = "vci";
+	qcom,panel_voltage_vci = <1 3000000 3200000 3300000>;
+};

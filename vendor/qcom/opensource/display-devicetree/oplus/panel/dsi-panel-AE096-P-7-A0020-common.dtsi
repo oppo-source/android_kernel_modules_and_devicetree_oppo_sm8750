@@ -1,0 +1,214 @@
+/***************************************************************
+** Copyright (C), 2025, OPLUS Mobile Comm Corp., Ltd
+**
+** Description : diplay common config
+** Version : NA
+** Date : 2025/05/20
+** Author : Oplus Display
+******************************************************************/
+                qcom,mdss-dsi-h-right-border = <0>;
+                qcom,mdss-dsi-v-top-border = <0>;
+                qcom,mdss-dsi-v-bottom-border = <0>;
+                qcom,mdss-dsi-h-left-border = <0>;
+
+                qcom,lm-split = <636 636>;
+                qcom,compression-mode = "dsc";
+                qcom,mdss-dsc-encoders = <2>;
+                qcom,mdss-dsc-slice-height = <22>;
+                qcom,mdss-dsc-slice-width = <636>;
+                qcom,mdss-dsc-slice-per-pkt = <2>;
+                qcom,mdss-dsc-bit-per-component = <10>;
+                qcom,mdss-dsc-bit-per-pixel = <8>;
+                qcom,mdss-dsc-block-prediction-enable;
+
+                qcom,dsi-panel-date-switch-command = [
+                    39 00 00 00 00 00 04 FF 5A A5 1D
+                ];
+                qcom,mdss-dsi-esd-switch-page-command = [
+                    39 00 00 00 00 00 04 FF 5A A5 00
+                ];
+                qcom,mdss-dsi-default-switch-page-command = [
+                    39 00 00 00 00 00 04 FF 5A A5 00
+                ];
+                qcom,mdss-dsi-panel-info-switch-page-command = [
+                    39 00 00 00 00 00 04 FF 5A A5 00
+                ];
+                qcom,mdss-dsi-hbm-max-command = [
+                    39 00 00 00 00 00 03 51 10 ED
+                ];
+                qcom,mdss-dsi-hbm-exit-max-command = [
+                    39 00 00 00 00 00 03 51 0F FE
+                ];
+                qcom,mdss-dsi-off-command = [
+                    05 00 00 00 14 00 01 28
+                    05 00 00 00 78 00 01 10
+                ];
+                qcom,dsi-panel-btb-switch-command = [
+                    39 00 00 00 00 00 04 FF 5A A5 1D
+                ];
+                qcom,mdss-dsi-lp1-command = [
+                    39 00 00 40 00 00 04 FF 5A A5 08
+                    15 00 00 40 00 00 02 98 02
+                    39 00 00 40 00 00 04 FF 5A A5 4F
+                    15 00 00 40 00 00 02 81 06
+                    15 00 00 40 00 00 02 88 78 // cmd queue start
+                    39 00 00 40 00 00 04 FF 5A A5 05
+                    15 00 00 40 00 00 02 AE 94
+                    15 00 00 40 00 00 02 AF DF
+                    15 00 00 40 00 00 02 B1 9F
+                    15 00 00 40 00 00 02 B2 DF
+                    39 00 00 40 00 00 04 C2 37 20 4F
+                    39 00 00 40 00 00 03 C4 3E 4F
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    15 00 00 40 00 00 02 6D 00
+                    39 00 00 40 00 00 04 FF 5A A5 1E
+                    15 00 00 40 00 00 02 9C 00
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    15 00 00 40 00 00 02 39 00
+                    39 00 00 40 00 00 04 FF 5A A5 4F
+                    15 00 00 40 00 00 02 8A 78 // cmd queue set done
+                    39 00 00 40 00 00 04 FF 5A A5 05
+                    15 00 00 40 00 00 02 AE 92
+                    15 00 00 40 00 00 02 AF DA
+                    15 00 00 40 00 00 02 B1 9B
+                    15 00 00 40 00 00 02 B2 DB
+                    39 00 00 40 00 00 04 C2 37 20 37
+                    39 00 00 40 00 00 03 C4 3E 3E
+                    39 00 00 40 00 00 04 FF 5A A5 1E
+                    15 00 00 40 00 00 02 9C 01
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    15 00 00 40 00 00 02 6D 01
+                    39 00 00 40 00 00 04 FF 5A A5 08
+                    15 00 00 40 00 00 02 98 A6
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    15 00 00 40 00 00 02 00 00
+                    39 00 00 40 00 00 04 FF 5A A5 4F
+                    15 00 00 40 00 00 02 8B 78
+                    39 00 00 00 00 00 05 51 00 00 03 DD
+                ];
+                qcom,mdss-dsi-nolp-command = [
+                    39 00 00 40 00 00 04 FF 5A A5 08
+                    15 00 00 40 00 00 02 98 02
+                    39 00 00 40 00 00 04 FF 5A A5 4F
+                    15 00 00 40 00 00 02 81 06
+                    15 00 00 40 00 00 02 88 78 // cmd queue start
+                    39 00 00 40 00 00 04 FF 5A A5 05
+                    15 00 00 40 00 00 02 AE 94
+                    15 00 00 40 00 00 02 AF DF
+                    15 00 00 40 00 00 02 B1 9F
+                    15 00 00 40 00 00 02 B2 DF
+                    39 00 00 40 00 00 04 C2 2F 20 37
+                    39 00 00 40 00 00 03 C4 32 3E
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    15 00 00 40 00 00 02 38 00
+                    39 00 00 40 00 00 04 FF 5A A5 4F
+                    15 00 00 40 00 00 02 8A 78 // cmd queue set done
+                    39 00 00 40 00 00 04 FF 5A A5 05
+                    15 00 00 40 00 00 02 AE 92
+                    15 00 00 40 00 00 02 AF DA
+                    15 00 00 40 00 00 02 B1 9B
+                    15 00 00 40 00 00 02 B2 DB
+                    39 00 00 40 00 00 04 C2 37 20 37
+                    39 00 00 40 00 00 03 C4 3E 3E
+                    39 00 00 40 00 00 04 FF 5A A5 08
+                    15 00 00 40 00 00 02 98 A6
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    15 00 00 40 00 00 02 00 00
+                    39 00 00 40 00 00 04 FF 5A A5 4F
+                    15 00 00 00 00 00 02 8B 78 // cmd queue all done
+                ];
+                qcom,mdss-dsi-aod-high-mode-command = [
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    39 00 00 40 00 00 05 51 0D BB 03 DD
+                ];
+                qcom,mdss-dsi-aod-low-mode-command = [
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    39 00 00 00 00 00 05 51 0D BB 01 CA
+                ];
+                qcom,mdss-dsi-aod-on-1pulse-command = [
+                    39 00 00 40 00 00 04 FF 5A A5 08
+                    15 00 00 40 00 00 02 98 02
+                    39 00 00 40 00 00 04 FF 5A A5 4F // PAGE 4F
+                    15 00 00 40 00 00 02 81 06
+                    15 00 00 40 00 00 02 88 78 // cmd queue start
+                    39 00 00 40 00 00 04 FF 5A A5 01 // PAGE 1
+                    39 00 00 40 00 00 03 80 0C 0C
+                    39 00 00 40 00 00 04 FF 5A A5 4F // PAGE 4F
+                    15 00 00 40 00 00 02 8A 78 // cmd queue set done
+                    39 00 00 40 00 00 04 FF 5A A5 01 // PAGE 1
+                    39 00 00 40 00 00 06 83 00 00 40 04 00
+                    15 00 00 40 00 00 02 FE 07
+                    39 00 00 40 00 00 04 FF 5A A5 0B // PAGE B
+                    15 00 00 40 00 00 02 88 46
+                    15 00 00 40 00 00 02 A7 3A
+                    39 00 00 40 00 00 04 FF 5A A5 52
+                    39 00 00 40 00 00 06 A1 46 46 46 46 00
+                    15 00 00 40 00 00 02 FE 00
+                    15 00 00 40 00 00 02 00 00
+                    39 00 00 40 00 00 06 A2 28 28 28 28 00
+                    15 00 00 40 00 00 02 FE 00
+                    15 00 00 40 00 00 02 00 00
+                    39 00 00 40 00 00 04 FF 5A A5 01 // PAGE 1
+                    39 00 00 40 00 00 03 80 0C 00
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    15 00 00 40 00 00 02 38 00
+                    39 00 00 40 00 00 04 FF 5A A5 08
+                    15 00 00 40 00 00 02 98 A6
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    15 00 00 40 00 00 02 00 00
+                    39 00 00 40 00 00 04 FF 5A A5 4F // PAGE 4F
+                    15 00 00 40 00 00 02 8B 78 // cmd queue all done
+                    39 00 00 00 00 00 05 51 00 00 03 DD
+                ];
+                qcom,mdss-dsi-aod-off-1pulse-command = [
+                    39 00 00 40 00 00 04 FF 5A A5 08
+                    15 00 00 40 00 00 02 98 02
+                    39 00 00 40 00 00 04 FF 5A A5 4F // PAGE 4F
+                    15 00 00 40 00 00 02 81 06
+                    15 00 00 40 00 00 02 88 78 // cmd queue start
+                    39 00 00 40 00 00 04 FF 5A A5 01 // PAGE 1
+                    39 00 00 40 00 00 03 80 0C 0C
+                    39 00 00 40 00 00 04 FF 5A A5 4F // PAGE 4F
+                    15 00 00 40 00 00 02 8A 78 // cmd queue set done
+                    39 00 00 40 00 00 04 FF 5A A5 01 // PAGE 1
+                    39 00 00 40 00 00 06 83 00 00 40 04 00
+                    15 00 00 40 00 00 02 FE 07
+                    39 00 00 40 00 00 04 FF 5A A5 0B // PAGE B
+                    15 00 00 40 00 00 02 88 46
+                    15 00 00 40 00 00 02 A7 3A
+                    39 00 00 40 00 00 04 FF 5A A5 52
+                    39 00 00 40 00 00 06 A1 46 46 46 46 00
+                    15 00 00 40 00 00 02 FE 00
+                    15 00 00 40 00 00 02 00 00
+                    39 00 00 40 00 00 06 A2 28 28 28 28 00
+                    15 00 00 40 00 00 02 FE 00
+                    15 00 00 40 00 00 02 00 00
+                    39 00 00 40 00 00 04 FF 5A A5 01 // PAGE 1
+                    39 00 00 40 00 00 03 80 0C 00
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    15 00 00 40 00 00 02 38 00
+                    39 00 00 40 00 00 04 FF 5A A5 08
+                    15 00 00 40 00 00 02 98 A6
+                    39 00 00 40 00 00 04 FF 5A A5 00
+                    15 00 00 40 00 00 02 00 00
+                    39 00 00 40 00 00 04 FF 5A A5 4F // PAGE 4F
+                    15 00 00 00 00 00 02 8B 78 // cmd queue all done
+                ];
+                qcom,mdss-dsi-lp1-command-state = "dsi_hs_mode";
+                qcom,mdss-dsi-nolp-command-state = "dsi_hs_mode";
+                qcom,mdss-dsi-aod-off-pwm-mode2-command-state = "dsi_hs_mode";
+                qcom,mdss-dsi-panel-info-switch-page-command-state = "dsi_lp_mode";
+                qcom,mdss-dsi-timing-switch-command-state = "dsi_hs_mode";
+                qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+                qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
+                qcom,mdss-dsi-pwm-switch-mode2-panel-on-command-state = "dsi_hs_mode";
+                qcom,mdss-dsi-pwm-switch-mode0-command-state = "dsi_hs_mode";
+                qcom,mdss-dsi-pwm-switch-mode2-command-state = "dsi_hs_mode";
+                qcom,mdss-dsi-timming-switch-pwm-mode2-command-state = "dsi_hs_mode";
+
+                qcom,dsi-panel-date-switch-command-state = "dsi_lp_mode";
+                qcom,mdss-dsi-esd-switch-page-command-state = "dsi_lp_mode";
+                qcom,mdss-dsi-default-switch-page-command-state = "dsi_lp_mode";
+                qcom,mdss-dsi-hbm-max-command-state = "dsi_hs_mode";
+                qcom,mdss-dsi-hbm-exit-max-command-state = "dsi_hs_mode";
+                qcom,dsi-panel-btb-switch-command-state = "dsi_hs_mode";
